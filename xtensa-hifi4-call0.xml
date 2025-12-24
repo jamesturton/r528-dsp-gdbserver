@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<!DOCTYPE target SYSTEM "gdb-target.dtd">
+<!--
+  Target description for Allwinner R528 HiFi4 DSP (CALL0 ABI)
+  
+  Usage with GDB:
+    (gdb) set tdesc filename xtensa-hifi4-call0.xml
+    (gdb) target remote localhost:3333
+  
+  Or place in ~/.gdb/xtensa-hifi4-call0.xml and reference from .gdbinit
+-->
+<target version="1.0">
+  <architecture>xtensa</architecture>
+  
+  <!-- Core registers for CALL0 ABI -->
+  <feature name="org.gnu.gdb.xtensa.core">
+    <!-- Program Counter -->
+    <reg name="pc" bitsize="32" type="code_ptr" regnum="0"/>
+    
+    <!-- Address Registers a0-a15 -->
+    <!-- CALL0 ABI conventions:
+         a0: Return address
+         a1: Stack pointer (sp)
+         a2-a7: Function arguments / return values
+         a8-a11: Scratch registers (caller-saved)
+         a12-a15: Callee-saved registers
+    -->
+    <reg name="a0" bitsize="32" regnum="1"/>
+    <reg name="a1" bitsize="32" type="data_ptr" regnum="2"/>  <!-- sp -->
+    <reg name="a2" bitsize="32" regnum="3"/>
+    <reg name="a3" bitsize="32" regnum="4"/>
+    <reg name="a4" bitsize="32" regnum="5"/>
+    <reg name="a5" bitsize="32" regnum="6"/>
+    <reg name="a6" bitsize="32" regnum="7"/>
+    <reg name="a7" bitsize="32" regnum="8"/>
+    <reg name="a8" bitsize="32" regnum="9"/>
+    <reg name="a9" bitsize="32" regnum="10"/>
+    <reg name="a10" bitsize="32" regnum="11"/>
+    <reg name="a11" bitsize="32" regnum="12"/>
+    <reg name="a12" bitsize="32" regnum="13"/>
+    <reg name="a13" bitsize="32" regnum="14"/>
+    <reg name="a14" bitsize="32" regnum="15"/>
+    <reg name="a15" bitsize="32" regnum="16"/>
+    
+    <!-- Loop registers -->
+    <reg name="lbeg" bitsize="32" regnum="17"/>
+    <reg name="lend" bitsize="32" regnum="18"/>
+    <reg name="lcount" bitsize="32" regnum="19"/>
+    
+    <!-- Shift Amount Register -->
+    <reg name="sar" bitsize="32" regnum="20"/>
+    
+    <!-- Processor State -->
+    <reg name="ps" bitsize="32" regnum="21">
+      <field name="intlevel" start="0" end="3"/>
+      <field name="excm" start="4" end="4"/>
+      <field name="um" start="5" end="5"/>
+      <field name="ring" start="6" end="7"/>
+      <field name="owb" start="8" end="11"/>
+      <field name="callinc" start="16" end="17"/>
+      <field name="woe" start="18" end="18"/>
+    </reg>
+    
+    <!-- Exception/Debug registers -->
+    <reg name="exccause" bitsize="32" regnum="22"/>
+    <reg name="excvaddr" bitsize="32" regnum="23"/>
+    <reg name="debugcause" bitsize="32" regnum="24">
+      <field name="icount" start="0" end="0"/>
+      <field name="ibreak" start="1" end="1"/>
+      <field name="dbreak" start="2" end="2"/>
+      <field name="break" start="3" end="3"/>
+      <field name="breakn" start="4" end="4"/>
+      <field name="debugint" start="5" end="5"/>
+    </reg>
+  </feature>
+  
+  <!-- HiFi4 DSP specific registers -->
+  <feature name="org.gnu.gdb.xtensa.hifi4">
+    <!-- MAC16 Accumulator -->
+    <reg name="acclo" bitsize="32" regnum="25"/>
+    <reg name="acchi" bitsize="32" regnum="26"/>
+  </feature>
+  
+</target>
